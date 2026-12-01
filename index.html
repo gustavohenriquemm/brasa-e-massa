@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasa &amp; Massa — Burgers, Pizzas e Pratos na Brasa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <!-- HERO CRIMSON COM NAVBAR FLUTUANTE & CARROSSEL ORBITAL DE MÚLTIPLOS PRATOS -->
+  <section class="hero-wrapper" id="inicio">
+    <!-- Doodles sutis de fundo -->
+    <div class="hero-doodles" aria-hidden="true">
+      <svg class="doodle d-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 46 L32 10 L52 46 Z"/><circle cx="32" cy="30" r="4"/><circle cx="25" cy="39" r="3"/><circle cx="39" cy="39" r="3"/></svg>
+      <svg class="doodle d-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="32" r="18"/><path d="M22 24 c4 -6, 16 -6, 20 0"/><path d="M18 34 h28"/><path d="M22 42 c4 4, 16 4, 20 0"/></svg>
+      <svg class="doodle d-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 18 L24 48 M28 14 L32 48 M38 16 L40 48 M46 22 L44 48"/></svg>
+      <svg class="doodle d-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 38 C16 20, 48 20, 48 38 C48 48, 16 48, 16 38 Z"/><path d="M32 20 C34 12, 42 10, 46 14"/></svg>
+    </div>
+
+    <!-- Navbar Flutuante Branca -->
+    <header class="top-nav-shell" id="topNavShell">
+      <div class="container">
+        <div class="top-nav-bar">
+          <a href="#cardapio" class="nav-pill-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 7h-3V5h-2v2h-3l-2 4H6c-1.7 0-3 1.3-3 3v2h2a3 3 0 0 0 6 0h4a3 3 0 0 0 6 0h2v-3c0-3.3-2.7-6-4-6zm-11 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm10 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+            <span>PEÇA AGORA</span>
+          </a>
+
+          <nav class="nav-links left-links" aria-label="Menu Esquerdo">
+            <a href="#inicio" class="active">INÍCIO</a>
+            <a href="#cardapio">CARDÁPIO</a>
+            <a href="#sobre">SOBRE</a>
+          </nav>
+
+          <!-- Emblema Central Brasa & Massa -->
+          <a href="#inicio" class="center-crest" aria-label="Brasa e Massa Início">
+            <span class="crest-ring">
+              <svg viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="37" fill="#FFF9F0" stroke="#B8121B" stroke-width="3.5" />
+                <circle cx="40" cy="40" r="31" fill="#B8121B" />
+                <path d="M40 16 C45 24, 51 28, 49 36 C53 33, 55 29, 54 25 C60 32, 58 46, 40 48 C22 46, 20 32, 26 25 C25 29, 27 33, 31 36 C29 28, 35 24, 40 16 Z" fill="#F89B1C" />
+                <text x="40" y="59" text-anchor="middle" fill="#FFF9F0" font-family="Rubik, sans-serif" font-weight="900" font-size="9.5" letter-spacing="0.4">BRASA</text>
+                <text x="40" y="68" text-anchor="middle" fill="#FFD166" font-family="Rubik, sans-serif" font-weight="800" font-size="7.5" letter-spacing="0.5">&amp; MASSA</text>
+              </svg>
+            </span>
+          </a>
+
+          <nav class="nav-links right-links" aria-label="Menu Direito">
+            <a href="#chefs">CHEFS</a>
+            <a href="#ofertas">OFERTAS</a>
+            <a href="#contato">CONTATO</a>
+          </nav>
+
+          <div class="nav-right-group">
+            <button type="button" class="nav-pill-btn cart-trigger" id="openCartBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 6h-2c0-2.2-1.8-4-4-4S8 3.8 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm6 16H6V8h2v2h2V8h4v2h2V8h2v12z"/></svg>
+              <span>CARRINHO</span>
+              <span class="nav-cart-count" id="navCartCount">0</span>
+            </button>
+            <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir Menu">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#chefs">Chefs</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </header>
+
+    <!-- Cabeçalho Dinâmico do Hero -->
+    <div class="container hero-copy-block">
+      <div class="hero-eyebrow-pill" id="heroEyebrow">HAMBÚRGUER NA BRASA</div>
+      <h1 class="hero-headline" id="heroHeadline">
+        <span id="heroLine1">SINTA A</span>
+        <span id="heroLine2">DIFERENÇA</span>
+      </h1>
+    </div>
+
+    <!-- Palco Orbital Interativo com Múltiplos Pratos -->
+    <div class="hero-stage-shell" id="heroStageShell">
+      <button type="button" class="stage-arrow prev-arrow" id="heroPrevBtn" aria-label="Prato anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <!-- Partículas animadas de tempero & sabor que orbitam e explodem na troca -->
+        <div class="flavor-orbit" id="flavorOrbit" aria-hidden="true">
+          <span class="f-bit b1"></span>
+          <span class="f-bit b2"></span>
+          <span class="f-bit b3"></span>
+          <span class="f-bit b4"></span>
+          <span class="f-bit b5"></span>
+          <span class="f-bit b6"></span>
+          <span class="f-bit b7"></span>
+          <span class="f-bit b8"></span>
+          <span class="f-bit b9"></span>
+          <span class="f-bit b10"></span>
+        </div>
+
+        <!-- Slides inseridos dinamicamente pelo script.js -->
+      </div>
+
+      <button type="button" class="stage-arrow next-arrow" id="heroNextBtn" aria-label="Próximo prato">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- Onda Orgânica Inferior Crimson -> Creme -->
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,46 C260,118 480,0 740,56 C1000,112 1220,16 1440,54 L1440,120 L0,120 Z" fill="#FFF9F0" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- Dock Interativo do Prato Selecionado no Hero -->
+  <div class="hero-dock-wrap">
+    <div class="container">
+      <div class="hero-dish-dock" id="heroDishDock">
+        <div class="dock-info">
+          <div class="dock-title-row">
+            <h2 id="dockDishName">Hambúrguer Artesanal Duplo</h2>
+            <span class="dock-price" id="dockDishPrice">R$ 42,90</span>
+          </div>
+          <p id="dockDishDesc">Blend bovino 180g na brasa, cheddar cremoso derretido, bacon crocante e brioche tostado.</p>
+        </div>
+
+        <div class="dock-controls">
+          <div class="dock-pills" id="heroDots" role="tablist" aria-label="Escolher prato em destaque"></div>
+          <button type="button" class="dock-order-btn" id="dockOrderBtn">
+            <span>+ PEDIR ESTE PRATO</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- POR QUE NOS ESCOLHER -->
+    <section class="why-section" id="sobre">
+      <!-- Pimentas vermelhas brilhantes decorativas com parallax -->
+      <svg class="chili-float chili-left" data-parallax="0.16" viewBox="0 0 140 90" aria-hidden="true">
+        <path d="M18 72 C48 64, 88 46, 114 14 C104 42, 74 72, 18 72 Z" fill="#C9151E"/>
+        <path d="M24 68 C54 58, 86 42, 108 18 C92 36, 62 56, 24 68 Z" fill="#FF5A4E" opacity="0.45"/>
+        <path d="M112 14 C118 8, 126 6, 132 10" stroke="#3E7A26" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <svg class="chili-float chili-right" data-parallax="-0.14" viewBox="0 0 160 110" aria-hidden="true">
+        <path d="M140 84 C104 72, 62 50, 32 16 C42 46, 76 80, 140 84 Z" fill="#C9151E"/>
+        <path d="M132 76 C94 64, 58 46, 36 20 C56 44, 92 66, 132 76 Z" fill="#FF6B5B" opacity="0.4"/>
+        <path d="M148 48 C110 48, 70 38, 38 18 C58 38, 100 54, 148 48 Z" fill="#9E0C14"/>
+        <path d="M34 17 C26 10, 16 10, 12 15" stroke="#3E7A26" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </svg>
+
+      <div class="container text-center">
+        <span class="section-pill reveal">POR QUE NOS ESCOLHER</span>
+        <h2 class="display-crimson reveal">SABOREIE A JORNADA,<br/>DESCUBRA O PRAZER</h2>
+        <p class="why-copy reveal">
+          Da chapa quente ao forno a lenha, nossa cozinha reúne hambúrgueres artesanais suculentos, pizzas de fermentação natural, frangos crocantes, bruschettas frescas e quesadillas recheadas preparadas na hora para cada paladar.
+        </p>
+
+        <div class="why-grid">
+          <div class="why-item reveal">
+            <span class="why-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l7 3v5c0 4.8-3 8.9-7 10-4-1.1-7-5.2-7-10V6l7-3z"/><path d="m9.5 12 1.8 1.8 3.5-3.6"/></svg>
+            </span>
+            <h3>PRODUTOS DE QUALIDADE</h3>
+          </div>
+          <div class="why-item reveal">
+            <span class="why-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21c4.5-3 7-7 7-11.5A7 7 0 0 0 5 9.5C5 14 7.5 18 12 21z"/><path d="M12 13V7"/><path d="m9.5 10 2.5 2 2.5-2"/></svg>
+            </span>
+            <h3>COMIDA FRESCA</h3>
+          </div>
+          <div class="why-item reveal">
+            <span class="why-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 14h12v5H6z"/><path d="M6 14a4 4 0 0 1-1.5-7.7A4.5 4.5 0 0 1 12 4a4.5 4.5 0 0 1 7.5 2.3A4 4 0 0 1 18 14"/></svg>
+            </span>
+            <h3>MELHORES CHEFS</h3>
+          </div>
+          <div class="why-item reveal">
+            <span class="why-icon-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </span>
+            <h3>ATENDIMENTO ÁGIL</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA INTERATIVA DE 6 CATEGORIAS -->
+    <section class="category-strip-section" aria-label="Categorias do Cardápio">
+      <div class="container">
+        <div class="category-strip" id="categoryStrip">
+          <button type="button" class="cat-col" data-cat="frango-especial" data-hero-index="2">
+            <div class="cat-dish-wrap"><img src="./assets/dish-spl-chicken.png" alt="Frango Especial na chapa" /></div>
+            <span>FRANGO ESPECIAL</span>
+          </button>
+          <button type="button" class="cat-col" data-cat="pizzas" data-hero-index="1">
+            <div class="cat-dish-wrap"><img src="./assets/dish-pizza.png" alt="Pizza Artesanal na Pedra" /></div>
+            <span>PIZZA</span>
+          </button>
+          <button type="button" class="cat-col" data-cat="frango-crocante" data-hero-index="2">
+            <div class="cat-dish-wrap"><img src="./assets/dish-chicken.png" alt="Frango Crocante da Casa" /></div>
+            <span>FRANGO CROCANTE</span>
+          </button>
+          <button type="button" class="cat-col" data-cat="bruschettas" data-hero-index="3">
+            <div class="cat-dish-wrap"><img src="./assets/dish-bruschetta.png" alt="Bruschetta Italiana" /></div>
+            <span>BRUSCHETTA</span>
+          </button>
+          <button type="button" class="cat-col active" data-cat="hamburgueres" data-hero-index="0">
+            <div class="cat-dish-wrap"><img src="./assets/dish-burger.png" alt="Hambúrguer Artesanal" /></div>
+            <span>HAMBÚRGUER</span>
+          </button>
+          <button type="button" class="cat-col" data-cat="quesadillas" data-hero-index="4">
+            <div class="cat-dish-wrap"><img src="./assets/dish-quesadilla.png" alt="Quesadilla Grelhada" /></div>
+            <span>QUESADILLA</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE TIPOGRÁFICO -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PRATOS POPULARES &bull; SABORES NA BRASA &bull; PIZZAS ARTESANAIS &bull; BURGERS DUPLOS &bull;&nbsp;</span>
+        <span>PRATOS POPULARES &bull; SABORES NA BRASA &bull; PIZZAS ARTESANAIS &bull; BURGERS DUPLOS &bull;&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- EDITORIAL: UM MUNDO DE SABORES EM CADA MORDIDA -->
+    <section class="story-section">
+      <svg class="story-ribbon" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-40,260 C240,120 420,280 760,170 C1080,60 1240,190 1480,70" fill="none" stroke="#F8E7CD" stroke-width="58" stroke-linecap="round"/>
+      </svg>
+
+      <div class="container story-grid">
+        <div class="story-collage reveal">
+          <div class="story-main-photo" data-parallax="0.06">
+            <img src="./assets/story-burger-splash.jpg" alt="Hambúrguer gourmet com queijo derretido em fundo escuro" />
+          </div>
+          <div class="story-inset-photo" data-parallax="-0.08">
+            <img src="./assets/story-interior.jpg" alt="Salão acolhedor em madeira do Brasa e Massa" />
+          </div>
+        </div>
+
+        <div class="story-content reveal">
+          <h2 class="display-crimson story-title">UM MUNDO DE SABORES<br/>EM CADA MORDIDA.</h2>
+          <p class="story-text">
+            Acreditamos que cada refeição deve ser inesquecível. Da suculência dos nossos blends grelhados na brasa à crocância perfeita das pizzas assadas em pedra refratária, selecionamos ingredientes frescos de produtores locais para criar combinações vibrantes de dar água na boca.
+          </p>
+          <ul class="story-bullets">
+            <li>Reservas para Festas e Eventos</li>
+            <li>Vale-Presentes Especiais</li>
+            <li>Ingredientes 100% Frescos</li>
+            <li>Novidades da Temporada</li>
+          </ul>
+          <a href="#cardapio" class="btn-crimson-pill">EXPLORAR CARDÁPIO</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDÁPIO LARANJA: NOSSOS PRATOS MAIS POPULARES -->
+    <section class="menu-orange-section" id="cardapio">
+      <img src="./assets/dish-burger.png" alt="" class="menu-float-burger" data-parallax="0.08" aria-hidden="true" />
+      <img src="./assets/dish-pizza.png" alt="" class="menu-float-pizza" data-parallax="-0.08" aria-hidden="true" />
+
+      <div class="container">
+        <div class="menu-white-card reveal">
+          <div class="menu-card-head">
+            <div>
+              <h2>Nossos Pratos<br/><span>Mais Populares</span></h2>
+            </div>
+            <div class="menu-filter-pills" id="menuFilterPills">
+              <button type="button" class="filter-pill active" data-menu-cat="all">Todos</button>
+              <button type="button" class="filter-pill" data-menu-cat="hamburgueres">Hambúrgueres</button>
+              <button type="button" class="filter-pill" data-menu-cat="pizzas">Pizzas</button>
+              <button type="button" class="filter-pill" data-menu-cat="frangos">Frangos</button>
+              <button type="button" class="filter-pill" data-menu-cat="bruschettas">Bruschettas</button>
+              <button type="button" class="filter-pill" data-menu-cat="quesadillas">Quesadillas</button>
+            </div>
+          </div>
+
+          <div class="menu-items-grid" id="menuItemsGrid">
+            <!-- Preenchido via script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOSSOS CHEFS ESPECIALISTAS + BARRA DE ESTATÍSTICAS -->
+    <section class="chefs-section" id="chefs">
+      <div class="container text-center">
+        <h2 class="display-crimson reveal">CONHEÇA NOSSOS<br/>CHEFS ESPECIALISTAS</h2>
+
+        <div class="chefs-grid">
+          <article class="chef-card reveal">
+            <div class="chef-photo-box">
+              <img src="./assets/chef-1.jpg" alt="Chef Henrique Costa na cozinha" />
+              <div class="chef-overlay">
+                <p>Especialista em parrilla, cortes nobres e molhos defumados na brasa.</p>
+              </div>
+            </div>
+            <h3>Henrique Costa</h3>
+            <span>Mestre da Brasa &amp; Burgers</span>
+          </article>
+
+          <article class="chef-card reveal">
+            <div class="chef-photo-box">
+              <img src="./assets/chef-2.jpg" alt="Chef Dandara Ribeiro sorrindo de dólmã branco" />
+              <div class="chef-overlay">
+                <p>Mestre em massas de longa fermentação e coberturas artesanais no forno.</p>
+              </div>
+            </div>
+            <h3>Dandara Ribeiro</h3>
+            <span>Pizzaiola Artesanal</span>
+          </article>
+
+          <article class="chef-card reveal">
+            <div class="chef-photo-box">
+              <img src="./assets/chef-3.jpg" alt="Chef Luciana Mendes segurando preparo artesanal" />
+              <div class="chef-overlay">
+                <p>Criadora do cardápio autoral unindo técnicas clássicas e sabor brasileiro.</p>
+              </div>
+            </div>
+            <h3>Luciana Mendes</h3>
+            <span>Chef Executiva</span>
+          </article>
+
+          <article class="chef-card reveal">
+            <div class="chef-photo-box">
+              <img src="./assets/chef-4.jpg" alt="Chef Camila Nogueira trabalhando na cozinha" />
+              <div class="chef-overlay">
+                <p>Responsável pelas entradas italianas, frangos crocantes e quesadillas.</p>
+              </div>
+            </div>
+            <h3>Camila Nogueira</h3>
+            <span>Entradas &amp; Grelhados</span>
+          </article>
+        </div>
+
+        <!-- Barra Coral de Estatísticas -->
+        <div class="stats-bar reveal" id="statsBar">
+          <div class="stat-box">
+            <div class="stat-num" data-target="215" data-suffix="+">0</div>
+            <div class="stat-label">Receitas Exclusivas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="5" data-suffix="K+">0</div>
+            <div class="stat-label">Clientes Felizes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="338" data-suffix="">0</div>
+            <div class="stat-label">Avaliações 5 Estrelas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-target="22" data-suffix="">0</div>
+            <div class="stat-label">Chefs Especialistas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS INTERATIVOS -->
+    <section class="testimonials-section">
+      <div class="container text-center">
+        <div class="quote-badge reveal" aria-hidden="true">&ldquo;</div>
+        <div class="testimonial-stage reveal" id="testimonialStage">
+          <p class="testimonial-text" id="testimonialText"></p>
+          <strong class="testimonial-author" id="testimonialAuthor"></strong>
+          <span class="testimonial-role" id="testimonialRole"></span>
+        </div>
+
+        <div class="testimonial-avatars" id="testimonialAvatars">
+          <!-- Renderizado via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BANNER DE OFERTAS QUENTES -->
+    <section class="hot-offers-section" id="ofertas">
+      <img src="./assets/dish-quesadilla.png" alt="" class="offer-left-dish" aria-hidden="true" />
+      <img src="./assets/pizza-slice-offer.png" alt="" class="offer-right-pizza" aria-hidden="true" />
+
+      <div class="container text-center offer-inner reveal">
+        <h2>CADASTRE-SE PARA<br/>OFERTAS QUENTES</h2>
+        <p class="offer-sub">Receba combos secretos e ganhe <strong>15% OFF</strong> no seu próximo pedido!</p>
+        <form id="offerForm" class="offer-form" novalidate>
+          <input type="email" id="offerEmail" placeholder="Digite seu melhor e-mail..." required />
+          <button type="submit">QUERO DESCONTO</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER CRIMSON -->
+  <footer class="site-footer" id="contato">
+    <div class="container">
+      <div class="footer-crest-row">
+        <span class="crest-ring footer-crest">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="37" fill="#FFF9F0" />
+            <circle cx="40" cy="40" r="31" fill="#B8121B" />
+            <path d="M40 16 C45 24, 51 28, 49 36 C53 33, 55 29, 54 25 C60 32, 58 46, 40 48 C22 46, 20 32, 26 25 C25 29, 27 33, 31 36 C29 28, 35 24, 40 16 Z" fill="#F89B1C" />
+            <text x="40" y="59" text-anchor="middle" fill="#FFF9F0" font-family="Rubik, sans-serif" font-weight="900" font-size="9.5">BRASA</text>
+            <text x="40" y="68" text-anchor="middle" fill="#FFD166" font-family="Rubik, sans-serif" font-weight="800" font-size="7.5">&amp; MASSA</text>
+          </svg>
+        </span>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <h4>Brasa &amp; Massa</h4>
+          <p>Hambúrgueres na brasa, pizzas de fermentação natural e pratos quentes preparados na hora para você saborear sem pressa.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#cardapio">Cardápio Completo</a></li>
+            <li><a href="#sobre">Nossa História</a></li>
+            <li><a href="#chefs">Nossos Chefs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Horários &amp; Endereço</h4>
+          <ul>
+            <li>Av. Gastronômica, 480 — Centro</li>
+            <li>Terça a Domingo: 18h às 23h30</li>
+            <li>Delivery próprio em 35 min</li>
+            <li>(11) 99420-8810</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Redes &amp; Cupons</h4>
+          <p>Use o cupom <strong>BRASA15</strong> no carrinho para 15% OFF.</p>
+          <div class="footer-socials">
+            <a href="#contato" data-toast="Instagram @brasaemassa aberto!">IG</a>
+            <a href="#contato" data-toast="TikTok @brasaemassa aberto!">TT</a>
+            <a href="#contato" data-toast="WhatsApp Delivery: (11) 99420-8810">WA</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Brasa &amp; Massa Cozinha Artesanal. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRINHO LATERAL INTERATIVO -->
+  <div class="cart-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Seu Pedido" aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <h3>Seu Pedido</h3>
+        <span id="cartCountLabel">0 itens</span>
+      </div>
+      <button type="button" class="cart-close" id="closeCartBtn" aria-label="Fechar carrinho">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cartBody"></div>
+
+    <div class="cart-foot">
+      <div class="coupon-bar">
+        <input type="text" id="couponInput" placeholder="Cupom (ex: BRASA15)" />
+        <button type="button" id="applyCouponBtn">Aplicar</button>
+      </div>
+      <div class="cart-line"><span>Subtotal</span><strong id="cartSubtotal">R$ 0,00</strong></div>
+      <div class="cart-line"><span>Entrega Express</span><strong id="cartDelivery">R$ 8,00</strong></div>
+      <div class="cart-line discount-line" id="cartDiscountRow" hidden><span>Desconto (15% OFF)</span><strong id="cartDiscount">- R$ 0,00</strong></div>
+      <div class="cart-line total-line"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button type="button" class="checkout-btn" id="checkoutBtn">FINALIZAR PEDIDO</button>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script defer src="./pc-preview.js"></script>
+</body>
+</html>
